@@ -2,6 +2,8 @@
 
 QueryBridge is a single-project ASP.NET Core Web API for running authenticated SQL operations against multiple database engines.
 
+It is intended for controlled internal use where API authentication and per-request database credentials are required.
+
 Detailed guides:
 
 - `docs/API.md`
@@ -56,8 +58,8 @@ Example:
 ```json
 {
   "AppAuth": {
-    "Username": "admin",
-    "Password": "QueryBridge123!"
+    "Username": "querybridge-admin",
+    "Password": "use-a-long-random-password"
   },
   "Jwt": {
     "SecretKey": "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY",
@@ -77,6 +79,13 @@ Example:
   }
 }
 ```
+
+Production notes:
+
+- Do not commit real secrets to `appsettings.json`.
+- Replace the placeholder values in `AppAuth` and `Jwt` before starting the API.
+- Prefer environment variables or a deployment secret store for production values.
+- The application now refuses to start if `AppAuth` or `Jwt:SecretKey` still contains placeholder values.
 
 ## Build
 
@@ -104,8 +113,8 @@ POST /api/authentication/login
 Content-Type: application/json
 
 {
-  "username": "admin",
-  "password": "QueryBridge123!"
+  "username": "querybridge-admin",
+  "password": "use-a-long-random-password"
 }
 ```
 
@@ -144,6 +153,5 @@ Content-Type: application/json
 
 ## Notes
 
-- The repository now contains a single API project under `src/QueryBridge`.
+- The repository contains a single API project under `src/QueryBridge`.
 - JWT tokens authorize API access only; database credentials are sent in each query and execute request.
-- Oracle support currently uses `Oracle.ManagedDataAccess.Core` `3.21.80`, which still reports an upstream advisory warning during restore/build.

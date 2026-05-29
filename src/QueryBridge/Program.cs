@@ -12,9 +12,26 @@ builder.Services.Configure<AppAuthOptions>(builder.Configuration.GetSection("App
 builder.Services.Configure<DatabaseOptions>(builder.Configuration.GetSection("Database"));
 
 var jwtOptions = builder.Configuration.GetSection("Jwt").Get<JwtOptions>() ?? new JwtOptions();
-if (string.IsNullOrWhiteSpace(jwtOptions.SecretKey))
+var appAuthOptions = builder.Configuration.GetSection("AppAuth").Get<AppAuthOptions>() ?? new AppAuthOptions();
+
+static bool IsPlaceholder(string? value)
 {
-    throw new InvalidOperationException("Jwt:SecretKey must be configured.");
+    if (string.IsNullOrWhiteSpace(value))
+    {
+        return true;
+    }
+
+    return value.Contains("change-me", StringComparison.OrdinalIgnoreCase);
+}
+
+if (IsPlaceholder(jwtOptions.SecretKey))
+{
+    throw new InvalidOperationException("Jwt:SecretKey must be configured with a strong secret value.");
+}
+
+if (IsPlaceholder(appAuthOptions.Username) || IsPlaceholder(appAuthOptions.Password))
+{
+    throw new InvalidOperationException("AppAuth credentials must be configured before the application starts.");
 }
 
 builder.Services.AddSingleton<JwtTokenService>();
