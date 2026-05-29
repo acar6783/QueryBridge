@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "QueryBridge": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:58163;http://localhost:58164"
+    }
+  }
+}

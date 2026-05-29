@@ -1,0 +1,9 @@
+This project includes third-party components.
+
+Dapper
+Copyright (c) Stack Exchange and contributors
+Licensed under the Apache License, Version 2.0
+http://www.apache.org/licenses/LICENSE-2.0
+
+The Dapper license remains the property of its respective authors.
+This notice is provided for attribution and redistribution compliance.

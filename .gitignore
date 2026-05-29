@@ -1,0 +1,15 @@
+bin/
+obj/
+**/bin/
+**/obj/
+.vs/
+.cr/
+*.user
+*.suo
+*.cache
+*.pdb
+*.log
+Logs/
+TestResults/
+artifacts/
+.nuget/
