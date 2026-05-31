@@ -28,6 +28,8 @@ Detailed guides:
   - Accepts `{ "username": "...", "password": "...", "sql": "..." }`.
   - Executes the SQL and returns affected row count.
 
+Full request and response examples are documented in `docs/API.md`.
+
 ## Configuration
 
 Database selection is controlled by `Database:DatabaseType` in `src/QueryBridge/appsettings.json`.
@@ -105,46 +107,7 @@ dotnet run --project .\src\QueryBridge\QueryBridge.csproj
 2. Copy the returned JWT token.
 3. Send the token as `Authorization: Bearer {token}` for query requests.
 4. Pass database `username` and `password` in each query or execute request body.
-
-Login example:
-
-```http
-POST /api/authentication/login
-Content-Type: application/json
-
-{
-  "username": "querybridge-admin",
-  "password": "use-a-long-random-password"
-}
-```
-
-Readonly query example:
-
-```http
-POST /api/query
-Authorization: Bearer {token}
-Content-Type: application/json
-
-{
-  "username": "sa",
-  "password": "your-password",
-  "sql": "SELECT TOP 10 name FROM sys.databases ORDER BY name"
-}
-```
-
-Execute example:
-
-```http
-POST /api/query/execute
-Authorization: Bearer {token}
-Content-Type: application/json
-
-{
-  "username": "sa",
-  "password": "your-password",
-  "sql": "UPDATE dbo.Settings SET Value = 'X' WHERE Id = 1"
-}
-```
+5. Use `docs/API.md` as the source of truth for request and response payloads.
 
 ## License
 

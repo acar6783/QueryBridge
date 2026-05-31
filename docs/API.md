@@ -11,6 +11,20 @@ QueryBridge exposes three endpoints:
 The authentication token is only for API access.
 Database credentials are sent separately in each query request.
 
+All endpoints return the same response envelope:
+
+```json
+{
+  "result": null,
+  "errors": [],
+  "success": true
+}
+```
+
+- `result` contains the endpoint-specific payload.
+- `errors` contains one or more user-facing error messages.
+- `success` is `true` when `errors` is empty.
+
 ## Authentication Flow
 
 1. Authenticate with the application username and password from `AppAuth` in `appsettings.json`.
@@ -29,8 +43,8 @@ POST /api/authentication/login
 Content-Type: application/json
 
 {
-  "username": "admin",
-  "password": "QueryBridge123!"
+  "username": "querybridge-admin",
+  "password": "use-a-long-random-password"
 }
 ```
 
@@ -43,6 +57,12 @@ Success response:
   "success": true
 }
 ```
+
+Error responses:
+
+- Returns `400 Bad Request` when the request body is invalid or the service configuration is incomplete.
+- Returns `401 Unauthorized` when the application credentials are wrong.
+- Returns `500 Internal Server Error` when token generation fails unexpectedly.
 
 ### 2. Readonly Query
 
@@ -67,6 +87,13 @@ Rules:
 - SQL comments are rejected.
 - Common write/DDL keywords are rejected.
 
+Error responses:
+
+- Returns `400 Bad Request` for invalid request payloads and readonly validation failures.
+- Returns `502 Bad Gateway` when the database connection or command fails.
+- Returns `504 Gateway Timeout` when the database request times out.
+- Returns `500 Internal Server Error` for unexpected failures.
+
 ### 3. Execute
 
 Request:
@@ -86,6 +113,13 @@ Content-Type: application/json
 Response:
 
 - Returns affected row count in `result`.
+
+Error responses:
+
+- Returns `400 Bad Request` for invalid request payloads or runtime configuration issues.
+- Returns `502 Bad Gateway` when the database connection or command fails.
+- Returns `504 Gateway Timeout` when the database request times out.
+- Returns `500 Internal Server Error` for unexpected failures.
 
 ## Configuration
 
@@ -113,8 +147,8 @@ Default database type:
 ```json
 {
   "AppAuth": {
-    "Username": "admin",
-    "Password": "QueryBridge123!"
+    "Username": "querybridge-admin",
+    "Password": "use-a-long-random-password"
   },
   "Jwt": {
     "SecretKey": "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY",
@@ -134,6 +168,12 @@ Default database type:
   }
 }
 ```
+
+Notes:
+
+- Replace the placeholder values in `AppAuth` and `Jwt` before starting the API.
+- The application refuses to start while placeholder values are still present.
+- Prefer environment variables or a secret store for production deployments.
 
 ## Local Commands
 
